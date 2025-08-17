@@ -1,0 +1,208 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>To-Do Dashboard</title>
+    <link rel="stylesheet" href="css/style.css" />
+    <link rel="stylesheet" href="css/media.css" />
+    <link
+      href="https://fonts.googleapis.com/css2?family=Poppins:wght@400;600&display=swap"
+      rel="stylesheet"
+    />
+  </head>
+  <body>
+    <div class="dashboard">
+      <!-- Sidebar -->
+      <aside class="sidebar">
+        <h2>TaskPro</h2>
+
+        <div class="sidebar-controls">
+          <button class="hamburger" id="hamburgerBtn">☰</button>
+          <button id="theme-toggle">
+            <span class="icon">🌙</span>
+          </button>
+        </div>
+
+        <nav id="sidebarNav">
+          <ul>
+            <li class="active">Dashboard</li>
+            <li>Calendar</li>
+            <li>Profile</li>
+            <li>Settings</li>
+          </ul>
+        </nav>
+      </aside>
+
+      <!-- Main -->
+      <main class="main">
+        <header class="topbar">
+          <div class="welcome">
+            <h1>Welcome back, Siddhesh 👋</h1>
+            <p>Track, prioritize, and manage your work here.</p>
+          </div>
+          <div class="search-profile">
+            <input type="text" placeholder="Search..." />
+            <img src="img/hero.webp" alt="Profile" />
+          </div>
+        </header>
+
+        <!-- Tasks Section -->
+        <section class="tasks-section">
+          <h2>Your Tasks</h2>
+          <div class="tasks-grid">
+            <div class="task-card not-started">
+              <h3>Not Started</h3>
+              <ul id="notStarted"></ul>
+            </div>
+            <div class="task-card in-progress">
+              <h3>In Progress</h3>
+              <ul id="inProgress"></ul>
+            </div>
+            <div class="task-card completed">
+              <h3>Completed</h3>
+              <ul id="completed"></ul>
+            </div>
+          </div>
+        </section>
+
+        <!-- Add Task -->
+        <section class="add-task">
+          <input type="text" id="taskInput" placeholder="Add new task..." />
+          <select id="statusSelect">
+            <option value="notStarted">Not Started</option>
+            <option value="inProgress">In Progress</option>
+            <option value="completed">Completed</option>
+          </select>
+          <button id="addTaskBtn">Add Task</button>
+        </section>
+
+        <!-- Completed Task Gallery -->
+        <section class="gallery">
+          <h2>Completed Tasks</h2>
+          <div class="gallery-grid">
+            <div class="card">
+              <img src="img/Progress_1.jpg" />
+              <p>Html Progress</p>
+            </div>
+            <div class="card">
+              <img src="img/Progress_2.jpg" />
+              <p>Css Progress</p>
+            </div>
+          </div>
+        </section>
+
+        <!-- Calendar Section -->
+        <section
+          class="calendar-section"
+          id="calendarSection"
+          style="display: none"
+        >
+          <h2>Calendar</h2>
+
+          <div class="calendar-header">
+            <button id="prevMonth">⬅️</button>
+            <h3 id="calendarTitle">Month Year</h3>
+            <button id="nextMonth">➡️</button>
+          </div>
+
+          <div class="calendar-grid" id="calendarGrid">
+            <!-- Days will be injected here -->
+          </div>
+
+          <div id="dateOptions" class="date-options" style="display: none">
+            <h3 id="selectedDateLabel"></h3>
+            <button onclick="showNoteForm()">Write Note</button>
+            <button onclick="showScheduleForm()">Schedule Day</button>
+          </div>
+
+          <div id="noteForm" class="popup-form" style="display: none">
+            <h4>Write a Note</h4>
+            <textarea
+              id="noteInput"
+              placeholder="Write your note..."
+            ></textarea>
+            <button id="saveNoteBtn">Save Note</button>
+          </div>
+
+          <div id="scheduleForm" class="popup-form" style="display: none">
+            <h4>Schedule Your Day</h4>
+            <label>Event Title:</label>
+            <input
+              id="scheduleInput"
+              type="text"
+              placeholder="Meeting with team"
+            />
+            <label>Time:</label>
+            <input id="scheduleTime" type="time" />
+            <label>Description:</label>
+            <textarea
+              id="scheduleDescription"
+              placeholder="Details..."
+            ></textarea>
+            <button id="saveScheduleBtn">Save Schedule</button>
+          </div>
+        </section>
+
+        <!-- Profile section -->
+        <section
+          class="profile-section"
+          id="profileSection"
+          style="display: none"
+        >
+          <div class="profile-container">
+            <h2>Your Profile</h2>
+            <div class="profile-card">
+              <div class="photo">
+                <img src="img/hero.webp" alt="Profile Photo" />
+              </div>
+              <div class="details">
+                <h3>Siddhesh Mayekar</h3>
+                <p>Email: siddhesh@email.com</p>
+                <p>Role: Developer</p>
+                <p>Current Theme: <span id="currentTheme">Light</span></p>
+              </div>
+            </div>
+            <div class="profile-actions">
+              <button id="editProfileBtn">Edit Profile</button>
+              <button id="logoutBtn">Logout</button>
+            </div>
+          </div>
+        </section>
+
+        <!-- Settings Login Container -->
+        <div class="login-container" id="loginContainer" style="display: none">
+          <div class="login-box">
+            <span class="close-btn" id="closeLogin">×</span>
+            <div class="tabs">
+              <button id="signInTab" class="active">Sign In</button>
+              <button id="registerTab">Register</button>
+            </div>
+
+            <div id="signInForm" class="form active">
+              <input type="email" placeholder="Email" />
+              <input type="password" placeholder="Password" />
+              <button>Sign In</button>
+              <div class="social-login">
+                <p>Or sign in with:</p>
+                <div class="icons">
+                  <img src="img/google-icon.png" alt="Google" />
+                  <img src="img/facebook-icon.png" alt="Facebook" />
+                </div>
+              </div>
+            </div>
+
+            <div id="registerForm" class="form">
+              <input type="text" placeholder="Name" />
+              <input type="email" placeholder="Email" />
+              <input type="password" placeholder="Password" />
+              <button>Register</button>
+            </div>
+          </div>
+        </div>
+      </main>
+    </div>
+
+    <script src="js/script.js"></script>
+  </body>
+</html>

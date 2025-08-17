@@ -1,0 +1,162 @@
+/* =========================
+   Responsive Styles
+   ========================= */
+
+/* Tablet - Medium Screens (max-width: 1024px) */
+@media (max-width: 1024px) {
+    .tasks-grid {
+        grid-template-columns: repeat(2, 1fr);
+    }
+
+    .gallery-grid {
+        grid-template-columns: repeat(3, 1fr);
+    }
+}
+
+/* Mobile - Small Screens (max-width: 768px) */
+@media (max-width: 768px) {
+    .dashboard {
+        flex-direction: column;
+    }
+
+    .sidebar {
+        width: 100%;
+        flex-direction: column;
+        align-items: flex-start;
+        padding: 15px 20px;
+    }
+
+    .sidebar h2 {
+        font-size: 20px;
+    }
+
+    .sidebar-controls {
+        width: 100%;
+        display: flex;
+        justify-content: space-between;
+        margin-bottom: 10px;
+        gap: 2mm;
+    }
+
+    .hamburger,
+    #theme-toggle {
+        display: block;
+        font-size: 20px;
+        background: var(--accent);
+        color: white;
+        border: none;
+        padding: 8px 12px;
+        border-radius: 6px;
+        cursor: pointer;
+        margin-bottom: 0px !important;
+    }
+
+    #sidebarNav {
+        display: none;
+        flex-direction: column;
+        gap: 10px;
+        margin-top: 10px;
+        width: 100%;
+    }
+
+    #sidebarNav.active {
+        display: flex;
+    }
+
+    .sidebar nav ul {
+        flex-direction: column;
+        width: 100%;
+    }
+
+    .sidebar nav ul li {
+        font-size: 14px;
+        padding: 10px 0;
+    }
+
+    .main {
+        padding: 20px;
+    }
+
+    .topbar {
+        flex-direction: column;
+        align-items: flex-start;
+        gap: 10px;
+    }
+
+    .search-profile {
+        width: 100%;
+        display: flex;
+        gap: 10px;
+        align-items: center;
+    }
+
+    .search-profile input {
+        flex: 1;
+    }
+
+    .tasks-grid {
+        grid-template-columns: 1fr;
+    }
+
+    .gallery-grid {
+        grid-template-columns: repeat(auto-fit, minmax(140px, 1fr));
+    }
+
+    .add-task {
+        flex-direction: column;
+    }
+
+    .add-task input,
+    .add-task select,
+    .add-task button {
+        width: 100%;
+    }
+
+    .calendar-section {
+        padding: 20px 10px;
+    }
+}
+
+/* Mobile - Extra Small Screens (max-width: 480px) */
+@media (max-width: 480px) {
+    .topbar h1 {
+        font-size: 20px;
+    }
+
+    .task-card h3 {
+        font-size: 16px;
+    }
+
+    .gallery-grid {
+        grid-template-columns: 1fr;
+    }
+
+    .calendar-header h3 {
+        font-size: 1rem;
+    }
+
+    .calendar-header button {
+        padding: 4px 10px;
+        font-size: 0.9rem;
+    }
+
+    .popup-form input,
+    .popup-form textarea {
+        font-size: 0.9rem;
+    }
+
+    .profile-card {
+        flex-direction: column;
+        align-items: center;
+        text-align: center;
+    }
+
+    .profile-actions {
+        flex-direction: column;
+        width: 100%;
+    }
+
+    .profile-actions button {
+        width: 100%;
+    }
+}
